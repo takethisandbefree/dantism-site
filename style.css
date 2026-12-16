@@ -1,0 +1,129 @@
+@font-face {
+  font-family:'baloo';
+  src: url("BalooChettan2-Regular.woff");
+}
+* {
+    box-sizing: border-box;
+}
+body, html
+{
+    background-image: url("/images/background.png");
+    background-position: center;
+    background-repeat: yes-repeat;
+    background-size: cover;
+
+    font-family: 'baloo';
+    color: white;
+}
+ /* main container */
+.container
+{
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    margin: 15px;
+    align-items: stretch
+}
+.blog
+{
+    min-width: 350px;
+    height: 1000px;
+    flex: 1;
+    background: linear-gradient(180deg, rgb(21, 42, 61) 0%, rgba(71, 66, 59, 1) 100%);
+    box-sizing: border-box;
+    
+    text-indent: 25px;
+    word-break: normal;
+    display: flex;        
+    flex-direction: column;  
+}
+/* header stuff + images on top of main container */
+.header
+{
+    background-image: url("https://file.garden/alp9w9qplE9QfoKn/header.png");
+    background-position: center;
+    background-size: cover;
+    width: 100%;
+    min-height: 175px;
+    text-align: justify;
+    line-height: 100%;
+}
+
+/* nav */
+.navigation
+{
+    padding:5px;
+    width: 100%;
+    display: flex;
+    justify-content: left;
+    gap: 10px;
+    background-color:black;
+
+}
+
+.navigation button
+{
+     color: white;
+     margin: 1px;
+     line-height: 100%;
+     background-color: #152a3d;
+     padding: 8px;
+     border-radius: 10px;
+     white-space: normal;
+     border: none;
+     font-size: 18px;
+     cursor: pointer;
+}
+
+
+.sidebar
+{
+
+    width:325px;
+    min-width: 300px;
+    align-items: center;
+    padding: 5px;
+    background: linear-gradient(180deg, rgb(21, 42, 61) 0%, #47423b 100%);
+    border: 5px solid #152a3d;
+
+    position: sticky;
+    top: 15px;
+    align-self: flex-start;
+
+    word-break: normal;
+    text-align: center;
+    border-radius: 10px;
+    line-height: 100%;
+}
+.rightbar
+{
+
+    width:320px;
+    min-width: 300px;
+    align-items: center;
+    background: linear-gradient(180deg, rgb(21, 42, 61) 0%, #47423b 100%);
+    padding: 5px;
+
+    word-break: normal;
+    text-align: center;
+    border: 5px solid #152a3d;
+    border-radius: 10px;
+    line-height: 100%;
+}
+
+
+
+
+.stamps
+{
+    display: flex; 
+    flex-wrap: wrap;
+    justify-content: center; 
+    align-items:center; 
+    gap: 5px; 
+}
+.stamps img
+{
+    width: 94px; 
+    height: 50px; 
+}
