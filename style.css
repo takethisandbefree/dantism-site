@@ -7,13 +7,21 @@
 }
 body, html
 {
-    background-image: url("/images/background.png");
+    background-image: url("images/background.png");
     background-position: center;
-    background-repeat: yes-repeat;
+    background-repeat: repeat;
     background-size: cover;
+    background-attachment: fixed;
+    min-height: 100vh;
 
     font-family: 'baloo';
     color: white;
+}
+img
+{
+    flex-shrink: 0;
+    max-width: 100%; 
+    max-height: 100%;
 }
  /* main container */
 .container
@@ -26,10 +34,11 @@ body, html
 }
 .blog
 {
+    position: relative;
+    isolation: isolate;
     min-width: 350px;
     height: 1000px;
     flex: 1;
-    background: linear-gradient(180deg, rgb(21, 42, 61) 0%, rgba(71, 66, 59, 1) 100%);
     box-sizing: border-box;
     
     text-indent: 25px;
@@ -37,6 +46,19 @@ body, html
     display: flex;        
     flex-direction: column;  
 }
+
+.blog::before
+{
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+
+    background: linear-gradient(180deg, rgb(13, 26, 38) 0%, #2b2823 100%);
+    opacity: 0.6; 
+}
+
 /* header stuff + images on top of main container */
 .header
 {
@@ -75,17 +97,42 @@ body, html
      cursor: pointer;
 }
 
-
 .sidebar
+{
+    width: 325px;
+    min-width: 300px;
+    align-items: center;
+    padding: 5px;
+    position: sticky;
+    top: 15px;
+    align-self: flex-start;
+
+    word-break: normal;
+    text-align: center;
+    border-radius: 10px;
+    line-height: 100%;
+}
+
+.sidebar::before
+{
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+
+    background: linear-gradient(180deg, rgb(21, 42, 61) 0%, #47423b 100%);
+    border: 5px solid #152a3d;
+    opacity: 0.6; 
+}
+
+.sidebar-no-color
 {
 
     width:325px;
     min-width: 300px;
     align-items: center;
     padding: 5px;
-    background: linear-gradient(180deg, rgb(21, 42, 61) 0%, #47423b 100%);
-    border: 5px solid #152a3d;
-
     position: sticky;
     top: 15px;
     align-self: flex-start;
@@ -126,4 +173,5 @@ body, html
 {
     width: 94px; 
     height: 50px; 
+    max-width: none;
 }
