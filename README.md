@@ -1,0 +1,6 @@
+# Evil dantism site....
+
+I do evil stuff in here...
+
+this website is a personal project through which I want to learn about html, css, js and php or other backend stuff (maybe learn rust as a backend since I already had planned to learn it after c++)
+my goal for this project is to learn how to become a full stack developer and have my fully coded from scratch blog!
