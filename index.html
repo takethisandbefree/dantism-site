@@ -28,6 +28,7 @@
             <!-- social media -->
              <br><br>
              <a href="https://x.com/invkdeliverance" target="_blank"><img src="icon/twitter.png" id="social"></a>
+             <a href="https://www.tumblr.com/blog/invokedeliverance" target="_blank"><img src="icon/tumblr.png" id="social" style="width: 30px; margin-bottom: 3px;"></a>
              <a href="https://www.deviantart.com/invokedeliverance" target="_blank"><img src="icon/deviantart.png" id="social"></a>
              <a href="https://github.com/takethisandbefree" target="_blank"><img src="icon/gtihub.png" id="social"></a>
             <br><img src="https://file.garden/alp9w9qplE9QfoKn/3dgifmaker44719.gif" style="width: 100px; height: 100px;">
@@ -40,6 +41,7 @@
                 <img src="stamps/dante.png">
                 <img src="stamps/dante2.png">
                 <img src="stamps/dante3.png">
+                <img src="stamps/bg3squirrel.gif">
                 <img src="https://64.media.tumblr.com/6c7194f9f30174e352c96ea6fd9b039c/2fd98071752beefb-54/s250x400/62cc1d8cf7bb4ec56c81a8a8e0c4e46444000111.pnj">
                 <img src="https://64.media.tumblr.com/c455b41a653ce2c64d52e5c7a710e1bd/370a935e78c848f4-12/s100x200/884f98cbbe0e1f774abd5fc8cee4e4bd1b4c9161.gifv">
                 <img src="https://64.media.tumblr.com/625535d410bcdecb3c1b40806bcd0de3/c4e20d6fb4fe660f-9c/s100x200/177f4c5a019964dcfa76f4a4ff70edfb1974e64d.pnj">
@@ -79,19 +81,38 @@
         <!-- main content -->
          <div class="blog">
             <div class="header" style="background-color:black;">
-                <h1></h1>
+                <p id="quote">loading...</p>
+                <script>
+                async function loadQuote() {
+                    try {
+                        const res = await fetch('quotes.txt');
+                        if (!res.ok) throw new Error(res.status);
+                        const lines = (await res.text()).split('\n').filter(l => l.trim());
+                        document.getElementById('quote').textContent =
+                            lines[Math.floor(Math.random() * lines.length)];
+                    } catch (e) {
+                        document.getElementById('quote').textContent = 'could not load quote';
+                    }
+                }
+                loadQuote();
+                </script>
             </div>
                 <nav class="navigation">
                 <button onclick="location.href='index.html'"> Home </button>
+                <button onclick="location.href='wip.html'"> Blog </button>
                 <button onclick="location.href='wip.html'"> About </button>
                 <button onclick="location.href='wip.html'"> Characters </button>
                 <button onclick="location.href='wip.html'"> Contact </button>
                 </nav>
-                <div style="padding:5px; margin: 10px;">
-                <img src="images/bb1.jpeg" style="display: block; margin: 0 auto; height: 350px; width: 450px;">
-                <h1 id="textbody"> hi welcome to my website!!!</h1>
-                <p id="textbody"> I do <i>evil</i> stuff in here...<br>meow meow meow</p>
-                <p> this website is a personal project through which I want to learn about html, css, js and php or other backend stuff (maybe learn rust as a backend since I already had planned to learn it after c++)<br>my goal for this project is to learn how to become a full stack developer and have my fully coded from scratch blog!</p>
+                <div class="post">
+                   
+                <div style="min-width: none; flex: 1 1 300px; ;">
+                    <h1 id="textbody"> hi welcome to my website!!!</h1>
+                    <p id="textbody"> I do <i>evil</i> stuff in here...<br>meow meow meow</p>
+                    <p> this website is a personal project through which I want to learn about html, css, js and php or other backend stuff (maybe learn rust as a backend since I already had planned to learn it after c++)<br>my goal for this project is to learn how to become a full stack developer and have my fully coded from scratch blog!</p>
+                    <p>update: im dumb as hell, I'm gonna do js first and then php and other backend stuff because my ass just discovered that the services I currently use are static website only so until I get a server enjoy this *static* website project!</p>
+                </div>
+                 <img src="images/bb1.jpeg" style="display: block; height: 350px; width: 450px; object-fit:cover; margin-left: auto;">
 
                 </div>
         </div>
